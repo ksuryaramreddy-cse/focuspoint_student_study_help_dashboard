@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusPoint – Smart Productivity Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=3">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Ambient Background Gradients -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Personalized Welcome Modal -->
+  <div id="welcome-modal" class="modal-overlay">
+    <div class="modal-card glass-card">
+      <div class="modal-logo-wrapper">
+        <i data-lucide="sparkles" class="modal-logo-icon"></i>
+      </div>
+      <h2>Welcome to FocusPoint v2.0</h2>
+      <p>Set up your profile to start tracking your tasks, focus sessions, and achievements.</p>
+      <form id="welcome-form">
+        <div class="input-group">
+          <input type="text" id="username-input" placeholder="Enter your name..." required maxlength="15" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary btn-icon" style="width: 100%; margin-top: 8px;">
+          <span>Get Started</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header glass-card">
+      <div class="header-brand">
+        <div class="logo-wrapper">
+          <i data-lucide="compass" class="logo-icon"></i>
+        </div>
+        <div class="brand-text">
+          <h1 id="welcome-title">FocusPoint</h1>
+          <p class="tagline" id="welcome-subtitle">Smart Productivity Dashboard</p>
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <!-- Daily Streak Widget -->
+        <div class="streak-widget" title="Daily usage streak counter">
+          <i data-lucide="flame" class="streak-icon"></i>
+          <span id="streak-count">1 Day</span>
+        </div>
+
+        <div class="date-time-widget">
+          <i data-lucide="calendar" class="meta-icon"></i>
+          <span id="live-date">Monday, June 15</span>
+          <span class="divider">|</span>
+          <i data-lucide="clock" class="meta-icon"></i>
+          <span id="live-time">11:36 PM</span>
+        </div>
+        
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      <!-- COLUMN 1: FOCUS TIMER & ANALYTICS & WEEKLY CHART -->
+      <div class="dashboard-col col-left">
+        <!-- 1. Focus Timer Widget -->
+        <section class="glass-card widget-card timer-widget" aria-labelledby="timer-heading">
+          <h2 id="timer-heading" class="sr-only">Focus Timer</h2>
+          <div class="timer-tabs">
+            <button class="timer-tab active" data-type="pomodoro">Pomodoro</button>
+            <button class="timer-tab" data-type="shortBreak">Short Break</button>
+            <button class="timer-tab" data-type="longBreak">Long Break</button>
+          </div>
+
+          <div class="timer-display-container">
+            <!-- SVG Circular Progress Indicator -->
+            <svg class="progress-ring" width="240" height="240">
+              <circle class="progress-ring__circle-bg" stroke="var(--bg-ring)" stroke-width="8" fill="transparent" r="105" cx="120" cy="120"/>
+              <circle id="timer-progress" class="progress-ring__circle" stroke="var(--primary)" stroke-width="8" stroke-dasharray="659.73" stroke-dashoffset="0" stroke-linecap="round" fill="transparent" r="105" cx="120" cy="120"/>
+            </svg>
+            <div class="timer-text-overlay">
+              <span id="timer-countdown" class="time-digits">25:00</span>
+              <span id="timer-status-text" class="status-label">Time to focus!</span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="timer-play-pause" class="btn btn-primary btn-icon">
+              <span id="timer-icon-container">
+                <i data-lucide="play" class="btn-icon-symbol"></i>
+              </span>
+              <span id="timer-btn-text">Start Focus</span>
+            </button>
+            <button id="timer-reset" class="btn btn-secondary btn-icon-only" aria-label="Reset Timer">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Dashboard Analytics Widget (Improved Performance Insights) -->
+        <section class="glass-card widget-card analytics-widget" aria-labelledby="analytics-heading">
+          <div class="widget-header">
+            <div class="header-title-group">
+              <i data-lucide="bar-chart-3" class="widget-icon text-primary"></i>
+              <h2 id="analytics-heading" class="widget-title">Performance Insights</h2>
+            </div>
+            <button id="export-report-btn" class="btn btn-secondary btn-icon" style="font-size: 12px; padding: 6px 12px;" aria-label="Export Productivity Report">
+              <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+              <span>Export Report</span>
+            </button>
+          </div>
+          
+          <div class="analytics-grid-v2">
+            <div class="analytics-stat">
+              <i data-lucide="clipboard-list" class="stat-icon text-primary"></i>
+              <span class="stat-value text-primary" id="stat-total-tasks">0</span>
+              <span class="stat-label">Total Tasks</span>
+            </div>
+            <div class="analytics-stat">
+              <i data-lucide="check-circle" class="stat-icon text-success"></i>
+              <span class="stat-value text-success" id="stat-completed-tasks">0</span>
+              <span class="stat-label">Completed Tasks</span>
+            </div>
+            <div class="analytics-stat">
+              <i data-lucide="alert-circle" class="stat-icon text-warning"></i>
+              <span class="stat-value text-warning" id="stat-pending-tasks">0</span>
+              <span class="stat-label">Pending Tasks</span>
+            </div>
+            <div class="analytics-stat">
+              <i data-lucide="target" class="stat-icon text-accent"></i>
+              <span class="stat-value text-accent" id="stat-goals-progress">0%</span>
+              <span class="stat-label">Goals Progress</span>
+            </div>
+            <div class="analytics-stat">
+              <i data-lucide="clock" class="stat-icon text-primary"></i>
+              <span class="stat-value text-primary" id="stat-focus-sessions">0</span>
+              <span class="stat-label">Focus Sessions</span>
+            </div>
+            <div class="analytics-stat">
+              <i data-lucide="percent" class="stat-icon text-success"></i>
+              <span class="stat-value text-success" id="stat-success-rate">0%</span>
+              <span class="stat-label">Success Rate</span>
+            </div>
+            <div class="analytics-stat highlight-stat">
+              <i data-lucide="zap" class="stat-icon text-warning"></i>
+              <span class="stat-value text-warning" id="stat-productivity-score">0</span>
+              <span class="stat-label">Productivity Score</span>
+            </div>
+          </div>
+
+          <div class="analytics-progress-wrapper">
+            <div class="progress-bar-container">
+              <div id="analytics-progress-bar" class="progress-bar" style="width: 0%"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Weekly Productivity Chart Widget -->
+        <section class="glass-card widget-card chart-widget" aria-labelledby="chart-heading">
+          <div class="widget-header">
+            <div class="header-title-group">
+              <i data-lucide="trending-up" class="widget-icon text-accent"></i>
+              <h2 id="chart-heading" class="widget-title">Weekly Productivity</h2>
+            </div>
+          </div>
+          <div class="weekly-chart-container">
+            <div class="chart-bars-wrapper">
+              <div class="chart-bar-col">
+                <div class="chart-bar-value" id="val-mon">0</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" id="bar-mon" style="height: 0%"></div>
+                </div>
+                <span class="chart-bar-label">Mon</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-value" id="val-tue">0</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" id="bar-tue" style="height: 0%"></div>
+                </div>
+                <span class="chart-bar-label">Tue</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-value" id="val-wed">0</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" id="bar-wed" style="height: 0%"></div>
+                </div>
+                <span class="chart-bar-label">Wed</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-value" id="val-thu">0</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" id="bar-thu" style="height: 0%"></div>
+                </div>
+                <span class="chart-bar-label">Thu</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-value" id="val-fri">0</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" id="bar-fri" style="height: 0%"></div>
+                </div>
+                <span class="chart-bar-label">Fri</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-value" id="val-sat">0</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" id="bar-sat" style="height: 0%"></div>
+                </div>
+                <span class="chart-bar-label">Sat</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar-value" id="val-sun">0</div>
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" id="bar-sun" style="height: 0%"></div>
+                </div>
+                <span class="chart-bar-label">Sun</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLUMN 2: TASK MANAGER & DAILY GOALS & ACHIEVEMENTS & CALENDAR -->
+      <div class="dashboard-col col-right">
+        <!-- 4. Task Manager Widget -->
+        <section class="glass-card widget-card task-widget" aria-labelledby="tasks-heading">
+          <div class="widget-header">
+            <div class="header-title-group">
+              <i data-lucide="check-square" class="widget-icon text-success"></i>
+              <h2 id="tasks-heading" class="widget-title">Task Manager</h2>
+            </div>
+          </div>
+
+          <!-- Add Task Form -->
+          <form id="add-task-form" class="widget-form">
+            <div class="input-group">
+              <input type="text" id="task-input" placeholder="What is your next focus item?" required aria-label="Task title">
+              <button type="submit" class="btn btn-primary btn-icon-only" aria-label="Add Task">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Task Filters -->
+          <div class="task-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+
+          <!-- Tasks List -->
+          <div class="task-list-wrapper">
+            <ul id="task-list" class="item-list">
+              <!-- Dynamically populated via script.js -->
+            </ul>
+            <div id="tasks-empty-state" class="empty-state">
+              <i data-lucide="clipboard-list" class="empty-state-icon text-primary"></i>
+              <p class="empty-state-text">All caught up! Your task list is clean.</p>
+              <button id="add-sample-task-btn" class="btn btn-secondary btn-sm" type="button" style="margin-top: 8px; font-size: 12px; padding: 6px 12px;">
+                <span>Add Sample Task</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Daily Goals Widget -->
+        <section class="glass-card widget-card goals-widget" aria-labelledby="goals-heading">
+          <div class="widget-header">
+            <div class="header-title-group">
+              <i data-lucide="target" class="widget-icon text-accent"></i>
+              <h2 id="goals-heading" class="widget-title">Daily Goals</h2>
+            </div>
+            <span id="goals-ratio" class="goals-counter">0/0</span>
+          </div>
+
+          <!-- Add Goal Form -->
+          <form id="add-goal-form" class="widget-form">
+            <div class="input-group">
+              <input type="text" id="goal-input" placeholder="Set a new goal for today..." required aria-label="Goal title">
+              <button type="submit" class="btn btn-accent btn-icon-only" aria-label="Add Goal">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Goals Progress -->
+          <div class="goals-progress-section">
+            <div class="progress-details">
+              <span>Goal Completion Progress</span>
+              <span id="goals-progress-text">0%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div id="goals-progress-bar" class="progress-bar bar-accent" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Goals List -->
+          <div class="goal-list-wrapper">
+            <ul id="goal-list" class="item-list">
+              <!-- Dynamically populated via script.js -->
+            </ul>
+            <div id="goals-empty-state" class="empty-state">
+              <i data-lucide="target" class="empty-state-icon text-accent"></i>
+              <p class="empty-state-text">No daily goals set. Define your targets for today!</p>
+              <button id="add-sample-goal-btn" class="btn btn-secondary btn-sm" type="button" style="margin-top: 8px; font-size: 12px; padding: 6px 12px;">
+                <span>Set Sample Goal</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Achievement System Widget -->
+        <section class="glass-card widget-card achievements-widget" aria-labelledby="achievements-heading">
+          <div class="widget-header">
+            <div class="header-title-group">
+              <i data-lucide="award" class="widget-icon text-warning"></i>
+              <h2 id="achievements-heading" class="widget-title">Achievements</h2>
+            </div>
+          </div>
+          <div class="badges-grid">
+            <div class="badge-item locked" id="badge-first-task">
+              <div class="badge-icon-wrapper">
+                <span class="badge-emoji">🏆</span>
+              </div>
+              <div class="badge-info">
+                <h3>First Task Completed</h3>
+                <p class="badge-status">Locked</p>
+              </div>
+            </div>
+            <div class="badge-item locked" id="badge-streak">
+              <div class="badge-icon-wrapper">
+                <span class="badge-emoji">🔥</span>
+              </div>
+              <div class="badge-info">
+                <h3>3-Day Streak</h3>
+                <p class="badge-status">Locked</p>
+              </div>
+            </div>
+            <div class="badge-item locked" id="badge-focus">
+              <div class="badge-icon-wrapper">
+                <span class="badge-emoji">⚡</span>
+              </div>
+              <div class="badge-info">
+                <h3>Focus Champion</h3>
+                <p class="badge-status">Locked</p>
+              </div>
+            </div>
+            <div class="badge-item locked" id="badge-master">
+              <div class="badge-icon-wrapper">
+                <span class="badge-emoji">🚀</span>
+              </div>
+              <div class="badge-info">
+                <h3>Productivity Master</h3>
+                <p class="badge-status">Locked</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Calendar Widget -->
+        <section class="glass-card widget-card calendar-widget" aria-labelledby="calendar-heading">
+          <div class="widget-header">
+            <div class="header-title-group">
+              <i data-lucide="calendar-days" class="widget-icon text-primary"></i>
+              <h2 id="calendar-heading" class="widget-title">Calendar</h2>
+            </div>
+            <span id="calendar-month-year" class="calendar-month-year">June 2026</span>
+          </div>
+          <div class="calendar-container">
+            <div class="calendar-weekdays">
+              <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+            </div>
+            <div class="calendar-days" id="calendar-days-grid">
+              <!-- Populated via script.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Motivational Quote Widget (Moved down) -->
+        <section class="glass-card widget-card quote-widget" aria-labelledby="quote-heading">
+          <div class="widget-header">
+            <div class="header-title-group">
+              <i data-lucide="quote" class="widget-icon text-accent"></i>
+              <h2 id="quote-heading" class="widget-title">Daily Inspiration</h2>
+            </div>
+            <button id="refresh-quote-btn" class="icon-btn" aria-label="Refresh Quote">
+              <i data-lucide="sparkles"></i>
+            </button>
+          </div>
+          <div class="quote-content">
+            <p id="quote-text" class="quote-text">"Focus is a matter of deciding what things you're not going to do."</p>
+            <p id="quote-author" class="quote-author">— John Carmack</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <p class="footer-title">FocusPoint v2.0</p>
+        <p class="footer-tagline">Smart Productivity Dashboard</p>
+        <p class="footer-tech">Built with HTML, CSS and JavaScript</p>
+        <p class="footer-author">Developed by Surya Ram Reddy</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Script Files -->
+  <script src="script.js?v=3"></script>
+</body>
+</html>
